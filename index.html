@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Objectif 65 kg — Coach & Programme Maison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <script>
+    // Applique le thème immédiatement avant le rendu pour éviter le flash/reset
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('objectif_65kg_theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = savedTheme === 'dark' || ((!savedTheme || savedTheme === 'auto') && prefersDark);
+        document.documentElement.classList.toggle('dark', isDark);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.12), transparent 45%),
+        radial-gradient(at 90% 15%, rgba(16, 185, 129, 0.10), transparent 40%),
+        radial-gradient(at 50% 95%, rgba(236, 72, 153, 0.08), transparent 45%);
+      background-attachment: fixed;
+    }
+    .dark body {
+      background-image:
+        radial-gradient(at 12% 10%, rgba(99, 102, 241, 0.22), transparent 48%),
+        radial-gradient(at 88% 18%, rgba(16, 185, 129, 0.16), transparent 45%),
+        radial-gradient(at 50% 95%, rgba(168, 85, 247, 0.14), transparent 50%);
+    }
+    /* Style Apple Liquid Glass */
+    .surface-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.48));
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 8px 32px -6px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    .dark .surface-card {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.62), rgba(15, 23, 42, 0.52));
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 10px 36px -8px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .glass-bar {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.54));
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow:
+        0 12px 36px -8px rgba(15, 23, 42, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .dark .glass-bar {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.62));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 14px 40px -8px rgba(0, 0, 0, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.28s ease-out forwards;
+    }
+    /* Animations réalistes des exercices */
+    @keyframes exPushup {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(13px) rotate(3deg); }
+    }
+    @keyframes exRow {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-10px) translateX(-8px); }
+    }
+    @keyframes exSuperman {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes exLateral {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-55deg); }
+    }
+    @keyframes exLateralR {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(55deg); }
+    }
+    @keyframes exSquat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(16px); }
+    }
+    @keyframes exBridge {
+      0%, 100% { transform: translateY(10px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes exClimb {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(18px); }
+    }
+    @keyframes exClimbAlt {
+      0%, 100% { transform: translateX(18px); }
+      50% { transform: translateX(0px); }
+    }
+    @keyframes exJump {
+      0%, 100% { transform: translateY(0px); }
+      45% { transform: translateY(-14px); }
+    }
+    @keyframes exFacePull {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(10px); }
+    }
+    @keyframes exDeadBug {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-28deg); }
+    }
+    .anim-pushup { animation: exPushup 2.2s ease-in-out infinite; transform-origin: 42px 92px; }
+    .anim-row { animation: exRow 1.9s ease-in-out infinite; }
+    .anim-superman { animation: exSuperman 2.2s ease-in-out infinite; }
+    .anim-lat-l { animation: exLateral 2.1s ease-in-out infinite; transform-origin: 102px 40px; }
+    .anim-lat-r { animation: exLateralR 2.1s ease-in-out infinite; transform-origin: 118px 40px; }
+    .anim-squat { animation: exSquat 2.1s ease-in-out infinite; }
+    .anim-bridge { animation: exBridge 2.2s ease-in-out infinite; }
+    .anim-climb-1 { animation: exClimb 0.9s ease-in-out infinite; }
+    .anim-climb-2 { animation: exClimbAlt 0.9s ease-in-out infinite; }
+    .anim-jump { animation: exJump 1.6s ease-in-out infinite; }
+    .anim-facepull { animation: exFacePull 1.9s ease-in-out infinite; }
+    .anim-deadbug { animation: exDeadBug 2.4s ease-in-out infinite; transform-origin: 130px 80px; }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #64748b55; border-radius: 999px; }
+
+    /* Native Pro Exercise Animations */
+    .ex-stage {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(99,102,241,0.16), transparent 65%),
+        linear-gradient(180deg, rgba(15,23,42,0.03) 0%, rgba(15,23,42,0.08) 100%);
+    }
+    .dark .ex-stage {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(99,102,241,0.22), transparent 65%),
+        linear-gradient(180deg, rgba(15,23,42,0.92) 0%, rgba(2,6,23,0.98) 100%);
+    }
+    @keyframes proPushup {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(15px) rotate(5.5deg); }
+    }
+    @keyframes proRowArm {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      50% { transform: translate(-10px, -16px) rotate(-18deg); }
+    }
+    @keyframes proSuperman {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(-2deg); }
+    }
+    @keyframes proLatL {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(74deg); }
+    }
+    @keyframes proLatR {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-74deg); }
+    }
+    @keyframes proSquatBody {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(20px); }
+    }
+    @keyframes proSquatKnee {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.72); }
+    }
+    @keyframes proBridge {
+      0%, 100% { transform: translateY(12px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes proClimbA {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(22px); }
+    }
+    @keyframes proClimbB {
+      0%, 100% { transform: translateX(22px); }
+      50% { transform: translateX(0px); }
+    }
+    @keyframes proJump {
+      0%, 100% { transform: translateY(4px); }
+      45% { transform: translateY(-14px); }
+    }
+    @keyframes proFacePull {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(12px); }
+    }
+    @keyframes proDeadBug {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-36deg); }
+    }
+    .pro-pushup { animation: proPushup 2.3s cubic-bezier(.45,0,.55,1) infinite; transform-origin: 48px 104px; }
+    .pro-row-arm { animation: proRowArm 2.0s cubic-bezier(.45,0,.55,1) infinite; transform-origin: 128px 50px; }
+    .pro-superman { animation: proSuperman 2.4s cubic-bezier(.45,0,.55,1) infinite; transform-origin: 110px 92px; }
+    .pro-lat-l { animation: proLatL 2.2s cubic-bezier(.45,0,.55,1) infinite; transform-origin: 96px 46px; }
+    .pro-lat-r { animation: proLatR 2.2s cubic-bezier(.45,0,.55,1) infinite; transform-origin: 124px 46px; }
+    .pro-squat { animation: proSquatBody 2.3s cubic-bezier(.45,0,.55,1) infinite; }
+    .pro-bridge { animation: proBridge 2.4s cubic-bezier(.45,0,.55,1) infinite; }
+    .pro-climb-a { animation: proClimbA 0.85s ease-in-out infinite; }
+    .pro-climb-b { animation: proClimbB 0.85s ease-in-out infinite; }
+    .pro-jump { animation: proJump 1.6s cubic-bezier(.35,0,.25,1) infinite; }
+    .pro-facepull { animation: proFacePull 2.0s cubic-bezier(.45,0,.55,1) infinite; }
+    .pro-deadbug { animation: proDeadBug 2.4s cubic-bezier(.45,0,.55,1) infinite; transform-origin: 132px 88px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen pb-24 sm:pb-12">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-30 glass-bar border-x-0 border-t-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white font-extrabold text-sm shadow-md shadow-indigo-600/20 shrink-0">
+          65
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-none">Objectif 65 kg</h1>
+          <div class="flex items-center gap-1.5 mt-1">
+            <span id="cloud-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+            <span id="cloud-status" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">Mode local</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden sm:flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition-all bg-white dark:bg-indigo-600 text-indigo-600 dark:text-white shadow-sm">
+          Tableau de bord
+        </button>
+        <button onclick="switchTab('calendar')" data-tab="calendar" class="nav-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          Calendrier
+        </button>
+        <button onclick="switchTab('exercises')" data-tab="exercises" class="nav-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          Exercices
+        </button>
+      </nav>
+
+      <!-- Actions: Theme Toggle + Settings + Start Workout -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="toggleTheme()" id="theme-toggle-btn" title="Changer de thème"
+          class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all active:scale-95">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+        <button onclick="openSettingsModal()" id="settings-btn" title="Paramètres & Cloud"
+          class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <button onclick="launchTodayWorkout()"
+          class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-indigo-600/20 transition-all active:scale-95">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span class="hidden md:inline">Lancer une séance</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-content space-y-5 animate-fade-up">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+        <!-- Today's Mission Card -->
+        <div class="lg:col-span-2 surface-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-6">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="today-date-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30">
+                Aujourd'hui
+              </span>
+              <span id="today-type-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30">
+                Séance
+              </span>
+            </div>
+            <h2 id="today-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight">Chargement...</h2>
+            <p id="today-desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+            <div id="today-watch-tip" class="inline-flex items-center gap-2 mt-2 px-3.5 py-2 rounded-2xl bg-slate-900/5 dark:bg-white/10 border border-slate-900/10 dark:border-white/15 text-xs font-semibold text-slate-700 dark:text-slate-200">
+              <span>⌚</span>
+              <span id="today-watch-label">Apple Watch : —</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+            <button id="today-primary-btn" onclick="handleTodayPrimaryAction()" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-lg shadow-indigo-600/20 transition-all active:scale-95 flex items-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span id="today-primary-btn-label">Démarrer l'entraînement guidé</span>
+            </button>
+
+            <!-- Toggle Switch "Marquer comme fait" -->
+            <label class="inline-flex items-center gap-3 cursor-pointer select-none px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 transition-colors">
+              <span id="today-complete-label" class="text-sm font-semibold text-slate-700 dark:text-slate-200">Séance faite</span>
+              <input id="today-complete-toggle" type="checkbox" onchange="toggleTodayComplete(this.checked)" class="sr-only peer">
+              <div class="relative w-11 h-6 bg-slate-300 dark:bg-slate-600 rounded-full peer peer-focus:ring-2 peer-focus:ring-emerald-500/40 peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5 shadow-inner"></div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Weight Tracker Card -->
+        <div class="surface-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-semibold text-slate-600 dark:text-slate-300">Poids actuel</h3>
+              <span id="target-badge-label" class="text-xs px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-200 dark:border-emerald-500/30">Cible : 65 kg</span>
+            </div>
+            <div class="flex items-baseline gap-2 mb-4">
+              <span id="current-weight-display" class="text-4xl font-extrabold tracking-tight">69.5</span>
+              <span class="text-slate-500 dark:text-slate-400 font-semibold">kg</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-2">
+              <div id="weight-progress-bar" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 10%"></div>
+            </div>
+            <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400 font-medium">
+              <span id="start-weight-label">Départ : 70 kg</span>
+              <span id="weight-remaining-label">4.5 kg restants</span>
+            </div>
+          </div>
+
+          <form onsubmit="addWeightEntry(event)" class="flex gap-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+            <input id="new-weight-input" type="number" step="0.1" min="40" max="150" placeholder="Ex: 69.2" required
+              class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:opacity-90 text-white text-xs font-semibold shrink-0 transition-all">
+              Noter
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Quick KPI Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="surface-card rounded-2xl p-4 sm:p-5 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Calories / jour</p>
+            <p id="kpi-calories" class="text-xl sm:text-2xl font-extrabold mt-0.5">1 850–1 950</p>
+            <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">Pesée stricte Yazio</p>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">kcal</div>
+        </div>
+        <div class="surface-card rounded-2xl p-4 sm:p-5 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Protéines / jour</p>
+            <p id="kpi-proteins" class="text-xl sm:text-2xl font-extrabold mt-0.5">115–135 g</p>
+            <p class="text-xs text-indigo-600 dark:text-indigo-400 font-medium mt-0.5">Préserve ton muscle</p>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold">P</div>
+        </div>
+        <div class="surface-card rounded-2xl p-4 sm:p-5 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Séances validées</p>
+            <p id="kpi-completed-days" class="text-xl sm:text-2xl font-extrabold mt-0.5">0</p>
+            <p class="text-xs text-amber-600 dark:text-amber-400 font-medium mt-0.5">Régularité = résultats</p>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">✓</div>
+        </div>
+      </div>
+
+      <!-- Weight Chart Card -->
+      <div class="surface-card rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-bold">Évolution du poids</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Pèse-toi le matin à jeun 1 à 2 fois par semaine.</p>
+          </div>
+        </div>
+        <div id="weight-chart-container" class="w-full h-48 sm:h-56"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CALENDAR ==================== -->
+    <section id="tab-calendar" class="tab-content hidden space-y-5 animate-fade-up">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 surface-card rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-5">
+            <h2 id="calendar-month-label" class="text-lg sm:text-xl font-bold capitalize">Mois</h2>
+            <div class="flex gap-1.5">
+              <button onclick="changeCalendarMonth(-1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold transition-colors">‹</button>
+              <button onclick="changeCalendarMonth(1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold transition-colors">›</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold text-slate-400 mb-2">
+            <div>Lun</div><div>Mar</div><div>Mer</div><div>Jeu</div><div>Ven</div><div>Sam</div><div>Dim</div>
+          </div>
+          <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+        </div>
+
+        <!-- Selected Day Details -->
+        <div id="calendar-day-detail" class="surface-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: EXERCISES ==================== -->
+    <section id="tab-exercises" class="tab-content hidden space-y-5 animate-fade-up">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold">Bibliothèque Visuelle</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Chaque exercice détaillé avec schémas et variantes selon ton matériel du jour.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Equipment Toggle -->
+          <button onclick="toggleEquipmentFilter()" id="equipment-filter-btn"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5 transition-all">
+            <span id="equipment-filter-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="equipment-filter-label">Matériel : Avec (poids/élastiques)</span>
+          </button>
+          <div class="flex flex-wrap gap-1.5" id="exercise-filters">
+            <button onclick="filterExercises('all', this)" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">Tous</button>
+            <button onclick="filterExercises('A', this)" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Séance A (Haut)</button>
+            <button onclick="filterExercises('B', this)" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Séance B (Bas)</button>
+            <button onclick="filterExercises('C', this)" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Séance C (Full)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="exercises-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAV (LIQUID GLASS) ==================== -->
+  <nav class="sm:hidden fixed bottom-4 inset-x-4 z-30 glass-bar rounded-full px-2.5 py-2 flex justify-around items-center">
+    <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn-mob flex flex-col items-center gap-0.5 px-5 py-1.5 rounded-full bg-indigo-600/15 dark:bg-white/15 text-indigo-600 dark:text-white font-semibold text-[11px] transition-all">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span>Accueil</span>
+    </button>
+    <button onclick="switchTab('calendar')" data-tab="calendar" class="nav-btn-mob flex flex-col items-center gap-0.5 px-5 py-1.5 rounded-full text-slate-600 dark:text-slate-300 font-semibold text-[11px] transition-all">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span>Calendrier</span>
+    </button>
+    <button onclick="switchTab('exercises')" data-tab="exercises" class="nav-btn-mob flex flex-col items-center gap-0.5 px-5 py-1.5 rounded-full text-slate-600 dark:text-slate-300 font-semibold text-[11px] transition-all">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M7 8v8M17 8v8M5 10v4M19 10v4"/></svg>
+      <span>Exercices</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL: WORKOUT LAUNCHER ==================== -->
+  <div id="launcher-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="surface-card w-full max-w-md rounded-3xl p-6 relative animate-fade-up">
+      <button onclick="closeWorkoutLauncher()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center">✕</button>
+      <h3 class="text-xl font-bold mb-1">Mode Entraînement Guidé</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Choisis ta séance et indique si tu as ton matériel aujourd'hui.</p>
+
+      <!-- Equipment availability selector -->
+      <div class="mb-4 p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+        <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Matériel dispo aujourd'hui ?</span>
+        <div class="flex gap-1.5">
+          <button type="button" onclick="setWorkoutEquipment(true)" id="equip-btn-yes" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white transition-all">Avec</button>
+          <button type="button" onclick="setWorkoutEquipment(false)" id="equip-btn-no" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all">Sans</button>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <button onclick="startGuidedWorkout('A')" class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 hover:border-indigo-500 border border-slate-200 dark:border-slate-800 text-left transition-all flex items-center justify-between">
+          <div>
+            <p class="font-bold text-sm">Séance A — Haut du corps</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Pecs • Dos • Épaules • Gainage</p>
+          </div>
+          <span class="text-indigo-500 font-bold">→</span>
+        </button>
+        <button onclick="startGuidedWorkout('B')" class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 hover:border-indigo-500 border border-slate-200 dark:border-slate-800 text-left transition-all flex items-center justify-between">
+          <div>
+            <p class="font-bold text-sm">Séance B — Bas du corps</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Squats • Fentes • Fessiers • Cardio</p>
+          </div>
+          <span class="text-indigo-500 font-bold">→</span>
+        </button>
+        <button onclick="startGuidedWorkout('C')" class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 hover:border-indigo-500 border border-slate-200 dark:border-slate-800 text-left transition-all flex items-center justify-between">
+          <div>
+            <p class="font-bold text-sm">Séance C — Full Body</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Burpees • Posture • Abdos profonds</p>
+          </div>
+          <span class="text-indigo-500 font-bold">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EQUIPMENT CHOICE FOR TODAY ==================== -->
+  <div id="equipment-choice-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="surface-card w-full max-w-sm rounded-3xl p-6 relative animate-fade-up text-center space-y-4">
+      <button onclick="closeEquipmentChoiceModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center">✕</button>
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-extrabold text-lg" id="eq-choice-badge">A</div>
+      <div>
+        <h3 id="eq-choice-title" class="text-lg font-extrabold">Séance du jour</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">As-tu tes poids / élastiques avec toi aujourd'hui ?</p>
+      </div>
+      <div class="p-3 rounded-2xl bg-slate-900/5 dark:bg-white/10 border border-slate-900/10 dark:border-white/15 text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center justify-center gap-2">
+        <span>⌚</span>
+        <span id="eq-choice-watch">Sur ta Watch : <strong>Renforcement musculaire</strong></span>
+      </div>
+      <div class="grid grid-cols-1 gap-2.5 pt-2">
+        <button onclick="confirmEquipmentAndStart(true)" class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-md shadow-emerald-600/20 transition-all active:scale-95">
+          Avec matériel (poids & élastiques)
+        </button>
+        <button onclick="confirmEquipmentAndStart(false)" class="w-full py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-white text-sm font-semibold shadow-md shadow-amber-500/20 transition-all active:scale-95">
+          Sans matériel (poids du corps)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GUIDED WORKOUT PLAYER ==================== -->
+  <div id="workout-player-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/90 backdrop-blur-md">
+    <div class="w-full max-w-lg rounded-3xl bg-slate-900 border border-slate-800 text-white p-5 sm:p-6 shadow-2xl flex flex-col gap-5 max-h-[95vh] overflow-y-auto animate-fade-up">
+      <!-- Top bar -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center flex-wrap gap-1.5">
+          <span id="wp-round-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Tour 1 / 3</span>
+          <span id="wp-phase-badge" class="ml-2 text-xs font-semibold px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">PRÉPARATION</span>
+        </div>
+        <button onclick="closeWorkoutPlayer()" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold transition-colors">✕</button>
+      </div>
+
+      <!-- Animation Stage -->
+      <div id="wp-svg-container" class="w-full h-44 sm:h-52 rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden"></div>
+
+      <!-- Exercise Info -->
+      <div class="text-center space-y-1">
+        <h3 id="wp-ex-name" class="text-xl sm:text-2xl font-extrabold tracking-tight">Chargement...</h3>
+        <p id="wp-ex-tip" class="text-xs sm:text-sm text-slate-400 leading-relaxed"></p>
+      </div>
+
+      <!-- Circular Timer -->
+      <div class="flex flex-col items-center justify-center gap-2">
+        <div class="relative w-32 h-32 flex items-center justify-center">
+          <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" stroke="#1e293b" stroke-width="8" fill="none" />
+            <circle id="wp-progress-ring" cx="60" cy="60" r="52" stroke="#38bdf8" stroke-width="8" fill="none"
+              stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="0"
+              style="transition: stroke-dashoffset 0.9s linear, stroke 0.25s ease;" />
+          </svg>
+          <span id="wp-time-left" class="absolute text-4xl font-extrabold tabular-nums">3</span>
+        </div>
+        <p id="wp-next-label" class="text-xs font-medium text-slate-400">Départ imminent...</p>
+      </div>
+
+      <!-- Controls -->
+      <div class="grid grid-cols-3 gap-2.5 pt-2">
+        <button onclick="wpPrev()" class="py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-semibold transition-all active:scale-95">
+          ‹ Précédent
+        </button>
+        <button id="wp-pause-btn" onclick="wpTogglePause()" class="py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition-all active:scale-95">
+          Pause
+        </button>
+        <button onclick="wpNext()" class="py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-semibold transition-all active:scale-95">
+          Suivant ›
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SETTINGS & FIREBASE ==================== -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="surface-card w-full max-w-2xl rounded-3xl p-5 sm:p-6 max-h-[90vh] overflow-y-auto relative animate-fade-up space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-xl font-bold">Paramètres & Synchronisation</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Personnalise ton outil et connecte ta base de données Cloud.</p>
+        </div>
+        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Tabs inside Settings -->
+      <div class="flex gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <button onclick="switchSettingsTab('general')" id="stab-general" class="flex-1 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-indigo-600 text-indigo-600 dark:text-white shadow-sm">Général & Objectifs</button>
+        <button onclick="switchSettingsTab('firebase')" id="stab-firebase" class="flex-1 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400">Cloud Firebase (Guide)</button>
+      </div>
+
+      <!-- General Settings -->
+      <form id="settings-general-panel" onsubmit="saveGeneralSettings(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Poids de départ (kg)</label>
+            <input id="set-start-weight" type="number" step="0.1" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Poids cible (kg)</label>
+            <input id="set-target-weight" type="number" step="0.1" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Calories / jour (repère)</label>
+            <input id="set-calories" type="text" placeholder="1 850–1 950" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Protéines / jour (repère)</label>
+            <input id="set-proteins" type="text" placeholder="115–135 g" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Effort (sec)</label>
+            <input id="set-work-dur" type="number" min="10" max="120" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Repos (sec)</label>
+            <input id="set-rest-dur" type="number" min="5" max="90" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Tours</label>
+            <input id="set-rounds" type="number" min="1" max="8" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <label class="inline-flex items-center gap-2.5 cursor-pointer">
+            <input id="set-sound-enabled" type="checkbox" class="w-4 h-4 rounded accent-indigo-600">
+            <span class="text-xs sm:text-sm font-medium">Activer les bips sonores pendant les circuits</span>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+          <button type="button" onclick="resetProgressData()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors">
+            Réinitialiser le suivi
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-md transition-all">
+            Enregistrer
+          </button>
+        </div>
+      </form>
+
+      <!-- Firebase Step-by-Step Panel -->
+      <div id="settings-firebase-panel" class="hidden space-y-4">
+        <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30 space-y-2 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+          <p class="font-bold text-indigo-700 dark:text-indigo-300 text-sm">Corriger « Missing or insufficient permissions » :</p>
+          <ol class="list-decimal list-inside space-y-1">
+            <li>Ouvre <strong>console.firebase.google.com</strong> → ton projet <strong>remise-en-forme-95d67</strong>.</li>
+            <li>Va dans <em>Firestore Database → Règles (Rules)</em>.</li>
+            <li>Autorise l'accès à chaque utilisateur pour ses propres données :
+              <div class="relative mt-1">
+                <pre id="firestore-rules-code" class="p-2.5 pr-16 rounded-lg bg-slate-900 text-emerald-300 text-[10px] overflow-x-auto">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}</pre>
+                <button type="button" onclick="copyFirestoreRules()" class="absolute top-1.5 right-1.5 px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-semibold">Copier</button>
+              </div>
+            </li>
+            <li>Clique sur <strong>Publier (Publish)</strong>.</li>
+          </ol>
+        </div>
+
+        <form onsubmit="saveCustomFirebaseConfig(event)" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">apiKey</label>
+              <input id="fb-apiKey" type="text" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">authDomain</label>
+              <input id="fb-authDomain" type="text" placeholder="mon-app.firebaseapp.com" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">projectId</label>
+              <input id="fb-projectId" type="text" placeholder="mon-app-12345" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">storageBucket</label>
+              <input id="fb-storageBucket" type="text" placeholder="mon-app.appspot.com" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">messagingSenderId</label>
+              <input id="fb-messagingSenderId" type="text" placeholder="1234567890" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">appId</label>
+              <input id="fb-appId" type="text" placeholder="1:12345:web:abcdef" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800">
+            <span id="fb-user-id-display" class="text-[10px] text-slate-400 truncate max-w-[220px]">Non connecté</span>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-all">
+              Connecter & Synchroniser
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl">
+    Message
+  </div>
+
+  <!-- ==================== APP SCRIPT (WITH FIREBASE MODULE) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'objectif-65kg-app';
+    let auth = null;
+    let db = null;
+    let userId = null;
+    let userDocRef = null;
+    let audioCtx = null;
+    let mediaAudioEl = null;
+
+    // ---------- HELPERS ----------
+    function formatDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-2');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        t.classList.remove('opacity-100', 'translate-y-0');
+        t.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    function setCloudStatus(online, text) {
+      const dot = document.getElementById('cloud-dot');
+      const lbl = document.getElementById('cloud-status');
+      if (dot) dot.className = `w-2 h-2 rounded-full ${online ? 'bg-emerald-500' : 'bg-slate-400'}`;
+      if (lbl) lbl.textContent = text;
+    }
+
+    function createBeepWavUrl(freq = 660, duration = 0.14, sampleRate = 22050) {
+      const numSamples = Math.max(1, Math.floor(sampleRate * duration));
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+      const writeStr = (offset, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); // PCM
+      view.setUint16(22, 1, true); // mono
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sampleRate;
+        const env = Math.min(1, i / 120, (numSamples - i) / 240);
+        const sample = Math.sin(2 * Math.PI * freq * t) * 0.35 * env;
+        view.setInt16(44 + i * 2, sample * 0x7fff, true);
+      }
+      return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
+    }
+
+    function beep(freq = 660, duration = 0.14) {
+      if (!state.settings.soundEnabled) return;
+      try {
+        // Force le canal "Média" sur iOS/iPadOS 17+ (ignore le mode silencieux)
+        if ('audioSession' in navigator) {
+          navigator.audioSession.type = 'playback';
+        }
+        // Lecture via balise <audio> (routée comme un média même en silencieux sur iOS)
+        const url = createBeepWavUrl(freq, duration);
+        if (!mediaAudioEl) {
+          mediaAudioEl = new Audio();
+          mediaAudioEl.preload = 'auto';
+          mediaAudioEl.playsInline = true;
+        }
+        const prevUrl = mediaAudioEl.dataset.blobUrl;
+        mediaAudioEl.src = url;
+        mediaAudioEl.dataset.blobUrl = url;
+        const playPromise = mediaAudioEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+        if (prevUrl) setTimeout(() => URL.revokeObjectURL(prevUrl), 800);
+      } catch (e) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.value = 0.08;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (err) {}
+      }
+    }
+
+    // ---------- WEEKLY PLAN ----------
+    const WEEKLY_PLAN = [
+      { type: 'rest', label: 'Repos actif', watch: 'Marche en extérieur (optionnel)', title: 'Marche & Récupération', desc: 'Profite d’une marche tranquille (30 min), hydrate-toi bien et prépare tes repas pour la semaine.' },
+      { type: 'muscu', session: 'A', label: 'Séance A', watch: 'Renforcement musculaire', title: 'Musculation — Haut du corps', desc: 'Focus pectoraux, dos, épaules et gainage. Format circuit contrôlé (tempo lent à la descente).' },
+      { type: 'run', label: 'Course 5 km', watch: 'Course en extérieur (5 km)', title: 'Footing 5 km (Allure confort)', desc: 'Reste en aisance respiratoire : tu dois pouvoir parler sans t’essouffler. Parfait pour la dépense calorique.' },
+      { type: 'muscu', session: 'B', label: 'Séance B', watch: 'Renforcement musculaire', title: 'Musculation — Bas du corps', desc: 'Squats, fentes, pont fessier et mountain climbers pour brûler un maximum d’énergie.' },
+      { type: 'run', label: 'Course 5 km', watch: 'Course en extérieur (5 km)', title: 'Footing 5 km (Régulier)', desc: 'Garde un rythme fluide et régulier. Pense à t’hydrater avant et après.' },
+      { type: 'muscu', session: 'C', label: 'Séance C', watch: 'HIIT / Entraînement fonctionnel', title: 'Musculation — Full Body', desc: 'Circuit dynamique complet + renforcement postural et abdos profonds (dead bug).' },
+      { type: 'run', label: 'Course 5 km', watch: 'Course en extérieur (5 km)', title: 'Sortie 5 km du week-end', desc: 'Dernière sortie course de la semaine. Garde le plaisir avant tout !' }
+    ];
+
+    // ---------- EXERCISES DATA ----------
+    const EXERCISES = [
+      {
+        id: 'pompes', session: 'A', name: 'Pompes contrôlées',
+        needsEquipment: false,
+        target: 'Pectoraux • Triceps • Épaules', equipment: 'Poids du corps', reps: '40s (descente 3s)',
+        steps: 'Mains légèrement plus larges que les épaules, corps gainé. Descends la poitrine en 3 secondes puis remonte.',
+        tip: 'Pose les genoux au sol ou mets tes mains sur un canapé si besoin. Coudes à 45°.',
+        svg: `<svg viewBox="0 0 220 130" class="w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="110" x2="202" y2="110" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+          <ellipse cx="110" cy="112" rx="76" ry="5" fill="#0f172a" opacity="0.22"/>
+          <!-- Corps rigide (pieds ancrés en 44,108 -> épaules descendent) -->
+          <path d="M44 108 L142 58" stroke="#6366f1" stroke-width="14">
+            <animate attributeName="d" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M44 108 L142 58; M44 108 L144 88; M44 108 L142 58"/>
+          </path>
+          <!-- Tête -->
+          <circle cx="158" cy="48" r="10" fill="#818cf8">
+            <animate attributeName="cy" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="48; 78; 48"/>
+          </circle>
+          <!-- Bras (main ancrée en 144,108 -> coude plie vers l'arrière) -->
+          <path d="M142 58 L140 83 L144 108" stroke="#10b981" stroke-width="8.5">
+            <animate attributeName="d" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M142 58 L140 83 L144 108; M144 88 L124 86 L144 108; M142 58 L140 83 L144 108"/>
+          </path>
+          <!-- Flèche verticale d'indication -->
+          <path d="M180 42 v34 m-4-5 l4 5 l4-5" stroke="#10b981" stroke-width="2" opacity="0.7"/>
+        </svg>`
+      },
+      {
+        id: 'rowing', session: 'A', name: 'Rowing (Élastique / 5 kg)',
+        needsEquipment: true,
+        target: 'Dos • Arrière d’épaule • Posture', equipment: 'Élastique ou 2×5 kg', reps: '40s contrôlées',
+        steps: 'Buste penché, dos plat. Tire les coudes vers l’arrière en serrant fort les omoplates.',
+        tip: 'Ne tire pas avec la nuque. Imagine pincer un crayon entre tes omoplates.',
+        svg: `<svg viewBox="0 0 220 130" class="w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="20" y1="112" x2="200" y2="112" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+          <ellipse cx="106" cy="114" rx="52" ry="5" fill="#0f172a" opacity="0.22"/>
+          <!-- Jambes fixes légèrement fléchies -->
+          <path d="M84 68 L94 89 L88 110" stroke="#64748b" stroke-width="10"/>
+          <path d="M90 68 L100 89 L96 110" stroke="#475569" stroke-width="8" opacity="0.6"/>
+          <!-- Buste penché fixe -->
+          <path d="M86 68 L134 46" stroke="#6366f1" stroke-width="15"/>
+          <circle cx="148" cy="36" r="10" fill="#818cf8"/>
+          <!-- Bras actif (épaule fixe en 130,50 -> coude monte vers l'arrière) -->
+          <path d="M130 50 L132 76 L132 98" stroke="#10b981" stroke-width="8.5">
+            <animate attributeName="d" dur="2.0s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M130 50 L132 76 L132 98; M130 50 L108 42 L116 68; M130 50 L132 76 L132 98"/>
+          </path>
+          <!-- Haltère qui suit la main -->
+          <rect x="122" y="95" width="20" height="8" rx="4" fill="#f59e0b">
+            <animate attributeName="x" dur="2.0s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="122; 106; 122"/>
+            <animate attributeName="y" dur="2.0s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="95; 65; 95"/>
+          </rect>
+        </svg>`
+      },
+      {
+        id: 'superman', session: 'A', name: 'Superman au sol (dos)',
+        needsEquipment: false,
+        target: 'Dos • Lombaires • Posture', equipment: 'Poids du corps', reps: '40s (pause 2s en haut)',
+        steps: 'Allongé sur le ventre, décolle doucement le buste et les bras en tirant les coudes vers l’arrière.',
+        tip: 'Remplace idéalement le rowing quand tu n’as ni élastique ni poids.',
+        svg: `<svg viewBox="0 0 220 130" class="w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="108" x2="202" y2="108" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+          <ellipse cx="110" cy="110" rx="76" ry="4.5" fill="#0f172a" opacity="0.22"/>
+          <!-- Jambes qui décollent légèrement -->
+          <path d="M40 102 L98 102" stroke="#64748b" stroke-width="10">
+            <animate attributeName="d" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M40 102 L98 102; M38 82 L98 100; M40 102 L98 102"/>
+          </path>
+          <!-- Buste -->
+          <path d="M98 102 L148 100" stroke="#6366f1" stroke-width="14">
+            <animate attributeName="d" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M98 102 L148 100; M98 100 L146 82; M98 102 L148 100"/>
+          </path>
+          <!-- Bras tendus vers l'avant -->
+          <path d="M148 100 L186 100" stroke="#10b981" stroke-width="8">
+            <animate attributeName="d" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M148 100 L186 100; M146 82 L182 64; M148 100 L186 100"/>
+          </path>
+          <circle cx="158" cy="88" r="9.5" fill="#818cf8">
+            <animate attributeName="cy" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="88; 70; 88"/>
+          </circle>
+        </svg>`
+      },
+      {
+        id: 'elevations', session: 'A', name: 'Élévations latérales',
+        needsEquipment: true,
+        target: 'Épaules', equipment: 'Poids 1 kg ou 3 kg', reps: '40s tempo lent',
+        steps: 'Lève les bras sur les côtés jusqu’à hauteur des épaules, pause, redescends lentement.',
+        tip: 'Inutile de balancer le dos : 3 kg propres suffisent largement.',
+        svg: `<svg viewBox="0 0 220 130" class="w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="20" y1="114" x2="200" y2="114" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+          <ellipse cx="110" cy="116" rx="42" ry="4.5" fill="#0f172a" opacity="0.22"/>
+          <!-- Jambes et buste fixes -->
+          <path d="M102 78 L98 111 M118 78 L122 111" stroke="#64748b" stroke-width="10"/>
+          <rect x="96" y="42" width="28" height="38" rx="12" fill="#6366f1"/>
+          <circle cx="110" cy="27" r="10.5" fill="#818cf8"/>
+          <!-- Bras gauche + poids -->
+          <path d="M96 48 L88 84" stroke="#10b981" stroke-width="7.5">
+            <animate attributeName="d" dur="2.2s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M96 48 L88 84; M96 48 L56 48; M96 48 L88 84"/>
+          </path>
+          <rect x="81" y="81" width="13" height="7" rx="3.5" fill="#f59e0b">
+            <animate attributeName="x" dur="2.2s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="81; 49; 81"/>
+            <animate attributeName="y" dur="2.2s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="81; 44; 81"/>
+          </rect>
+          <!-- Bras droit + poids -->
+          <path d="M124 48 L132 84" stroke="#10b981" stroke-width="7.5">
+            <animate attributeName="d" dur="2.2s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M124 48 L132 84; M124 48 L164 48; M124 48 L132 84"/>
+          </path>
+          <rect x="126" y="81" width="13" height="7" rx="3.5" fill="#f59e0b">
+            <animate attributeName="x" dur="2.2s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="126; 158; 126"/>
+            <animate attributeName="y" dur="2.2s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="81; 44; 81"/>
+          </rect>
+        </svg>`
+      },
+      {
+        id: 'gainage_epaule', session: 'A', name: 'Gainage touchers d’épaules',
+        needsEquipment: false,
+        target: 'Sangle abdominale', equipment: 'Poids du corps', reps: '40s stables',
+        steps: 'En planche haute, touche une épaule puis l’autre sans faire tourner le bassin.',
+        tip: 'Garde les hanches immobiles en serrant les abdos et les fessiers.',
+        svg: `<svg viewBox="0 0 220 130" class="w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="110" x2="202" y2="110" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+          <ellipse cx="110" cy="112" rx="76" ry="4.5" fill="#0f172a" opacity="0.22"/>
+          <!-- Planche fixe -->
+          <path d="M40 108 L146 60" stroke="#6366f1" stroke-width="14"/>
+          <circle cx="162" cy="50" r="10" fill="#818cf8"/>
+          <!-- Bras d'appui fixe -->
+          <line x1="146" y1="60" x2="146" y2="108" stroke="#10b981" stroke-width="8.5"/>
+          <!-- Bras mobile qui touche l'épaule -->
+          <path d="M140 62 L138 86 L138 108" stroke="#f59e0b" stroke-width="6.5">
+            <animate attributeName="d" dur="2.0s" repeatCount="indefinite" keyTimes="0;0.35;0.65;1"
+              values="M140 62 L138 86 L138 108; M140 62 L124 72 L144 56; M140 62 L124 72 L144 56; M140 62 L138 86 L138 108"/>
+          </path>
+        </svg>`
+      },
+      {
+        id: 'squats', session: 'B', name: 'Squats tempo',
+        needsEquipment: false,
+        target: 'Cuisses • Fessiers', equipment: 'Poids du corps ou 5 kg', reps: '40s (3s descente)',
+        steps: 'Envoie les hanches en arrière comme pour t’asseoir. Pause 1s en bas, remonte fort.',
+        tip: 'Garde le buste fier et les genoux dans l’axe des pieds.',
+        svg: `<svg viewBox="0 0 220 130" class="w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="20" y1="112" x2="200" y2="112" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+          <ellipse cx="106" cy="114" rx="46" ry="4.5" fill="#0f172a" opacity="0.22"/>
+          <!-- Jambe (pied ancré en 112,110 — hanche recule et descend, genou avance) -->
+          <path d="M108 66 L114 88 L112 110" stroke="#10b981" stroke-width="10">
+            <animate attributeName="d" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M108 66 L114 88 L112 110; M82 88 L124 84 L112 110; M108 66 L114 88 L112 110"/>
+          </path>
+          <!-- Buste (reste droit mais s'incline légèrement en avant quand on descend) -->
+          <path d="M108 66 L110 38" stroke="#6366f1" stroke-width="15">
+            <animate attributeName="d" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M108 66 L110 38; M82 88 L108 54; M108 66 L110 38"/>
+          </path>
+          <!-- Tête -->
+          <circle cx="112" cy="24" r="10.5" fill="#818cf8">
+            <animate attributeName="cx" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="112; 114; 112"/>
+            <animate attributeName="cy" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="24; 40; 24"/>
+          </circle>
+          <!-- Bras tendus devant pour l'équilibre -->
+          <path d="M110 44 L114 68" stroke="#10b981" stroke-width="7">
+            <animate attributeName="d" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M110 44 L114 68; M106 58 L142 56; M110 44 L114 68"/>
+          </path>
+        </svg>`
+      },
+      {
+        id: 'fentes', session: 'B', name: 'Fentes alternées',
+        needsEquipment: false,
+        target: 'Cuisses • Fessiers • Équilibre', equipment: 'Poids du corps ou 2×3–5 kg', reps: '40s alternées',
+        steps: 'Grand pas en arrière, descends le genou près du sol, remonte sur la jambe avant.',
+        tip: 'Écarte tes pieds comme sur deux rails de train pour rester stable.',
+        svg: `<svg viewBox="0 0 220 130" class="w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="20" y1="112" x2="200" y2="112" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+          <ellipse cx="110" cy="114" rx="64" ry="4.5" fill="#0f172a" opacity="0.22"/>
+          <!-- Jambe arrière (pied ancré en 66,110 — genou fléchit vers le sol) -->
+          <path d="M108 66 L87 88 L66 110" stroke="#64748b" stroke-width="9.5">
+            <animate attributeName="d" dur="2.2s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M108 66 L87 88 L66 110; M108 82 L88 106 L66 110; M108 66 L87 88 L66 110"/>
+          </path>
+          <!-- Jambe avant (pied ancré en 146,110 — genou avance et fléchit à 90°) -->
+          <path d="M112 66 L130 88 L146 110" stroke="#10b981" stroke-width="10">
+            <animate attributeName="d" dur="2.2s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M112 66 L130 88 L146 110; M112 82 L144 84 L146 110; M112 66 L130 88 L146 110"/>
+          </path>
+          <!-- Haut du corps (descend droit sans s'écraser) -->
+          <g>
+            <animateTransform attributeName="transform" type="translate" dur="2.2s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="0 0; 0 16; 0 0"/>
+            <path d="M110 38 L110 66" stroke="#6366f1" stroke-width="15"/>
+            <circle cx="110" cy="24" r="10.5" fill="#818cf8"/>
+            <!-- Bras + petit poids 5 kg -->
+            <path d="M110 44 L110 64" stroke="#10b981" stroke-width="6.5" opacity="0.9"/>
+            <rect x="103" y="62" width="14" height="7" rx="3.5" fill="#f59e0b"/>
+          </g>
+        </svg>`
+      },
+      {
+        id: 'hip_thrust', session: 'B', name: 'Pont fessier',
+        needsEquipment: false,
+        target: 'Fessiers • Ischios', equipment: 'Poids du corps ou 5 kg', reps: '40s (pause 2s en haut)',
+        steps: 'Allongé sur le dos, pousse sur les talons pour monter le bassin en serrant les fessiers.',
+        tip: 'Ne cambre pas le dos : forme une ligne droite épaules–genoux.',
+        svg: `<svg viewBox="0 0 220 130" class="w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="110" x2="202" y2="110" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+          <ellipse cx="110" cy="112" rx="76" ry="4.5" fill="#0f172a" opacity="0.22"/>
+          <!-- Tête fixe au sol -->
+          <circle cx="50" cy="96" r="9.5" fill="#818cf8"/>
+          <!-- Buste + bassin qui monte (épaules ancrées en 64,102) -->
+          <path d="M64 102 L114 102" stroke="#6366f1" stroke-width="14">
+            <animate attributeName="d" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M64 102 L114 102; M64 102 L116 70; M64 102 L114 102"/>
+          </path>
+          <!-- Cuisses + tibia (pied ancré en 166,108) -->
+          <path d="M114 102 L152 72 L166 108" stroke="#10b981" stroke-width="10">
+            <animate attributeName="d" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M114 102 L152 72 L166 108; M116 70 L156 64 L166 108; M114 102 L152 72 L166 108"/>
+          </path>
+          <!-- Poids sur le bassin -->
+          <rect x="106" y="88" width="18" height="8" rx="4" fill="#f59e0b">
+            <animate attributeName="y" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="88; 56; 88"/>
+          </rect>
+        </svg>`
+      },
+      {
+        id: 'mountain_climbers', session: 'B', name: 'Mountain climbers',
+        needsEquipment: false,
+        target: 'Cardio • Abdos', equipment: 'Poids du corps', reps: '40s dynamiques',
+        steps: 'En position de pompe, ramène un genou puis l’autre vers la poitrine en gardant le bassin bas.',
+        tip: 'Privilégie un rythme fluide et gainé plutôt que trop rapide.',
+        svg: `<svg viewBox="0 0 220 130" class="w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="110" x2="202" y2="110" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+          <ellipse cx="110" cy="112" rx="76" ry="4.5" fill="#0f172a" opacity="0.22"/>
+          <!-- Buste et bras fixes -->
+          <path d="M96 80 L146 58" stroke="#6366f1" stroke-width="14"/>
+          <circle cx="160" cy="48" r="10" fill="#818cf8"/>
+          <line x1="146" y1="58" x2="146" y2="108" stroke="#10b981" stroke-width="8"/>
+          <!-- Jambe 1 (alterne tendue -> genou poitrine) -->
+          <path d="M96 80 L44 108" stroke="#f59e0b" stroke-width="9">
+            <animate attributeName="d" dur="1.0s" repeatCount="indefinite" keyTimes="0;0.5;1"
+              values="M96 80 L44 108; M96 80 L122 88 L108 106; M96 80 L44 108"/>
+          </path>
+          <!-- Jambe 2 (en opposition) -->
+          <path d="M96 80 L122 88 L108 106" stroke="#64748b" stroke-width="8" opacity="0.8">
+            <animate attributeName="d" dur="1.0s" repeatCount="indefinite" keyTimes="0;0.5;1"
+              values="M96 80 L122 88 L108 106; M96 80 L44 108; M96 80 L122 88 L108 106"/>
+          </path>
+        </svg>`
+      },
+      {
+        id: 'burpees_soft', session: 'C', name: 'Burpees sans pompe',
+        needsEquipment: false,
+        target: 'Full body • Cardio', equipment: 'Poids du corps', reps: '40s régulières',
+        steps: 'Mains au sol, pieds en arrière en planche, ramène les pieds et redresse-toi avec un petit saut.',
+        tip: 'Garde un rythme constant pour tenir les 40 secondes proprement.',
+        svg: `<svg viewBox="0 0 220 130" class="w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="20" y1="112" x2="200" y2="112" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+          <ellipse cx="110" cy="114" rx="48" ry="4.5" fill="#0f172a" opacity="0.22"/>
+          <!-- Buste -->
+          <path d="M110 72 L110 42" stroke="#6366f1" stroke-width="14">
+            <animate attributeName="d" dur="2.2s" repeatCount="indefinite" keyTimes="0;0.33;0.66;1"
+              values="M110 72 L110 42; M108 92 L138 78; M92 84 L138 68; M110 72 L110 42"/>
+          </path>
+          <!-- Tête -->
+          <circle cx="110" cy="28" r="10" fill="#818cf8">
+            <animate attributeName="cx" dur="2.2s" repeatCount="indefinite" keyTimes="0;0.33;0.66;1"
+              values="110; 148; 150; 110"/>
+            <animate attributeName="cy" dur="2.2s" repeatCount="indefinite" keyTimes="0;0.33;0.66;1"
+              values="28; 68; 58; 28"/>
+          </circle>
+          <!-- Jambes -->
+          <path d="M110 72 L106 108" stroke="#64748b" stroke-width="9">
+            <animate attributeName="d" dur="2.2s" repeatCount="indefinite" keyTimes="0;0.33;0.66;1"
+              values="M110 72 L106 108; M108 92 L120 108; M92 84 L50 108; M110 72 L106 108"/>
+          </path>
+          <!-- Bras -->
+          <path d="M110 46 L110 20" stroke="#10b981" stroke-width="7.5">
+            <animate attributeName="d" dur="2.2s" repeatCount="indefinite" keyTimes="0;0.33;0.66;1"
+              values="M110 46 L110 20; M138 78 L142 108; M138 68 L142 108; M110 46 L110 20"/>
+          </path>
+        </svg>`
+      },
+      {
+        id: 'face_pull', session: 'C', name: 'Face pull élastique',
+        needsEquipment: true,
+        target: 'Posture • Haut du dos', equipment: 'Élastique', reps: '40s contrôlées',
+        steps: 'Tire l’élastique vers tes tempes en écartant les coudes et en serrant le haut du dos.',
+        tip: 'Excellent pour ouvrir la poitrine et corriger les épaules enroulées.',
+        svg: `<svg viewBox="0 0 220 130" class="w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="20" y1="112" x2="200" y2="112" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+          <!-- Ancrage mural à droite -->
+          <line x1="186" y1="36" x2="186" y2="56" stroke="#64748b" stroke-width="5"/>
+          <!-- Corps debout fixe -->
+          <path d="M84 74 L84 110" stroke="#64748b" stroke-width="10"/>
+          <path d="M84 74 L84 42" stroke="#6366f1" stroke-width="15"/>
+          <circle cx="84" cy="28" r="10" fill="#818cf8"/>
+          <!-- Élastique tendu -->
+          <line x1="186" y1="46" x2="132" y2="46" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="5 3">
+            <animate attributeName="x2" dur="2.0s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="132; 92; 132"/>
+          </line>
+          <!-- Bras qui tire vers le visage -->
+          <path d="M86 46 L110 46 L132 46" stroke="#10b981" stroke-width="8">
+            <animate attributeName="d" dur="2.0s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M86 46 L110 46 L132 46; M86 46 L68 38 L92 34; M86 46 L110 46 L132 46"/>
+          </path>
+        </svg>`
+      },
+      {
+        id: 'dead_bug', session: 'C', name: 'Dead bug (abdos profonds)',
+        needsEquipment: false,
+        target: 'Transverse • Stabilité', equipment: 'Poids du corps', reps: '40s lentes',
+        steps: 'Allongé sur le dos, descends bras droit et jambe gauche ensemble sans décoller les lombaires.',
+        tip: 'Expire doucement pendant la descente.',
+        svg: `<svg viewBox="0 0 220 130" class="w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="108" x2="202" y2="108" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+          <ellipse cx="110" cy="110" rx="76" ry="4.5" fill="#0f172a" opacity="0.22"/>
+          <!-- Tête et dos collés au sol -->
+          <circle cx="56" cy="92" r="9.5" fill="#818cf8"/>
+          <line x1="68" y1="98" x2="134" y2="98" stroke="#6366f1" stroke-width="14"/>
+          <!-- Bras mobile (épaule fixe en 80,96) -->
+          <path d="M80 96 L80 54" stroke="#10b981" stroke-width="7.5">
+            <animate attributeName="d" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M80 96 L80 54; M80 96 L40 84; M80 96 L80 54"/>
+          </path>
+          <!-- Jambe mobile (hanche fixe en 134,96) -->
+          <path d="M134 96 L134 62 L166 62" stroke="#f59e0b" stroke-width="8.5">
+            <animate attributeName="d" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M134 96 L134 62 L166 62; M134 96 L166 90 L194 94; M134 96 L134 62 L166 62"/>
+          </path>
+        </svg>`
+      }
+    ];
+
+    // ---------- APP STATE ----------
+    let state = {
+      theme: 'auto', // 'auto' suit les réglages système de l'appareil
+      completedDays: {},
+      weights: [
+        { date: formatDateKey(new Date(Date.now() - 14 * 86400000)), value: 70.0 },
+        { date: formatDateKey(new Date(Date.now() - 7 * 86400000)), value: 69.7 },
+        { date: formatDateKey(new Date()), value: 69.5 }
+      ],
+      settings: {
+        startWeight: 70.0,
+        targetWeight: 65.0,
+        caloriesLabel: '1 850–1 950',
+        proteinsLabel: '115–135 g',
+        workDur: 40,
+        restDur: 20,
+        rounds: 3,
+        soundEnabled: true,
+        hasEquipmentToday: true
+      }
+    };
+
+    let currentExerciseFilter = 'all';
+    let calendarDate = new Date();
+    let selectedDateStr = formatDateKey(new Date());
+
+    // Guided Workout Player variables
+    let wpExercises = [];
+    let wpWorkDur = 40;
+    let wpRestDur = 20;
+    let wpRounds = 3;
+    let wpCurrentRound = 1;
+    let wpCurrentExIdx = 0;
+    let wpIsWork = true;
+    let wpIsPrep = false;
+    let wpTimeLeft = 40;
+    let wpPaused = false;
+    let wpTimerId = null;
+    let wpLastRenderedExId = null;
+
+    const REST_SVG = `<svg viewBox="0 0 220 130" class="w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Halo de respiration -->
+      <circle cx="110" cy="65" r="26" fill="#f59e0b" opacity="0.14">
+        <animate attributeName="r" dur="4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" values="24; 48; 24"/>
+        <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0.12; 0.28; 0.12"/>
+      </circle>
+      <circle cx="110" cy="65" r="18" stroke="#fbbf24" stroke-width="2" opacity="0.45">
+        <animate attributeName="r" dur="4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" values="18; 38; 18"/>
+      </circle>
+      <!-- Sol -->
+      <line x1="20" y1="112" x2="200" y2="112" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+      <!-- Personnage assis qui respire calmement -->
+      <path d="M90 106 L110 100 L130 106" stroke="#64748b" stroke-width="8"/>
+      <path d="M110 96 L110 66" stroke="#f59e0b" stroke-width="14">
+        <animate attributeName="d" dur="4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+          values="M110 96 L110 66; M110 96 L110 60; M110 96 L110 66"/>
+      </path>
+      <circle cx="110" cy="50" r="10.5" fill="#fbbf24">
+        <animate attributeName="cy" dur="4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+          values="50; 44; 50"/>
+      </circle>
+      <!-- Bras relâchés qui s'ouvrent doucement -->
+      <path d="M104 72 L86 88 M116 72 L134 88" stroke="#fcd34d" stroke-width="6.5">
+        <animate attributeName="d" dur="4s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+          values="M104 72 L86 88 M116 72 L134 88; M104 68 L76 74 M116 68 L144 74; M104 72 L86 88 M116 72 L134 88"/>
+      </path>
+      <text x="110" y="20" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="600" opacity="0.85">
+        Inspire • Expire
+      </text>
+    </svg>`;
+    // ---------- THEME ----------
+    function applyTheme(theme) {
+      const html = document.documentElement;
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = theme === 'dark' || (theme === 'auto' && prefersDark);
+      if (isDark) {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+      }
+    }
+
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        if (state.theme === 'auto') applyTheme('auto');
+      });
+    }
+
+    window.toggleTheme = function() {
+      const isCurrentlyDark = document.documentElement.classList.contains('dark');
+      state.theme = isCurrentlyDark ? 'light' : 'dark';
+      try { localStorage.setItem('objectif_65kg_theme', state.theme); } catch (e) {}
+      applyTheme(state.theme);
+      persistState();
+    };
+
+    // ---------- NAVIGATION ----------
+    window.switchTab = function(tabName) {
+      document.querySelectorAll('.tab-content').forEach(s => s.classList.add('hidden'));
+      const active = document.getElementById(`tab-${tabName}`);
+      if (active) active.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = isActive
+          ? 'nav-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition-all bg-white dark:bg-indigo-600 text-indigo-600 dark:text-white shadow-sm'
+          : 'nav-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+      });
+
+      document.querySelectorAll('.nav-btn-mob').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = isActive
+          ? 'nav-btn-mob flex flex-col items-center gap-0.5 px-5 py-1.5 rounded-full bg-indigo-600/15 dark:bg-white/15 text-indigo-600 dark:text-white font-semibold text-[11px] transition-all'
+          : 'nav-btn-mob flex flex-col items-center gap-0.5 px-5 py-1.5 rounded-full text-slate-600 dark:text-slate-300 font-semibold text-[11px] transition-all';
+      });
+
+      if (tabName === 'calendar') renderCalendar();
+      if (tabName === 'exercises') renderExercises(currentExerciseFilter);
+      if (tabName === 'dashboard') updateDashboard();
+    };
+
+    // ---------- DASHBOARD ----------
+    function updateDashboard() {
+      const today = new Date();
+      const key = formatDateKey(today);
+      const plan = WEEKLY_PLAN[today.getDay()];
+
+      document.getElementById('today-date-badge').textContent = today.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+      document.getElementById('today-type-badge').textContent = plan.label;
+      document.getElementById('today-title').textContent = plan.title;
+      document.getElementById('today-desc').textContent = plan.desc;
+      const watchLbl = document.getElementById('today-watch-label');
+      if (watchLbl) watchLbl.innerHTML = `À lancer sur ta Watch : <strong>${plan.watch}</strong>`;
+
+      const toggle = document.getElementById('today-complete-toggle');
+      const label = document.getElementById('today-complete-label');
+      const isDone = !!state.completedDays[key];
+      toggle.checked = isDone;
+      label.textContent = isDone ? 'Séance faite ✓' : 'Séance faite';
+      label.className = isDone ? 'text-sm font-semibold text-emerald-600 dark:text-emerald-400' : 'text-sm font-semibold text-slate-700 dark:text-slate-200';
+
+      const startW = state.settings.startWeight || 70;
+      const targetW = state.settings.targetWeight || 65;
+      const latest = state.weights[state.weights.length - 1]?.value ?? 69.5;
+      document.getElementById('target-badge-label').textContent = `Cible : ${targetW} kg`;
+      document.getElementById('start-weight-label').textContent = `Départ : ${startW} kg`;
+      document.getElementById('current-weight-display').textContent = latest.toFixed(1);
+      document.getElementById('weight-remaining-label').textContent = `${Math.max(0, latest - targetW).toFixed(1)} kg restants`;
+      const span = Math.max(0.5, startW - targetW);
+      const pct = Math.min(100, Math.max(4, ((startW - latest) / span) * 100));
+      document.getElementById('weight-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('kpi-calories').textContent = state.settings.caloriesLabel;
+      document.getElementById('kpi-proteins').textContent = state.settings.proteinsLabel;
+      document.getElementById('kpi-completed-days').textContent = Object.values(state.completedDays).filter(Boolean).length;
+      renderWeightChart();
+    }
+
+    window.handleTodayPrimaryAction = function() {
+      const plan = WEEKLY_PLAN[new Date().getDay()];
+      if (plan.type === 'muscu') {
+        openEquipmentChoiceModal(plan.session);
+      } else {
+        selectedDateStr = formatDateKey(new Date());
+        switchTab('calendar');
+      }
+    };
+
+    window.toggleTodayComplete = function(checked) {
+      const key = formatDateKey(new Date());
+      state.completedDays[key] = !!checked;
+      persistState();
+      updateDashboard();
+      showToast(checked ? 'Journée validée !' : 'Statut retiré');
+    };
+
+    window.addWeightEntry = function(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-weight-input');
+      const val = parseFloat(input.value);
+      if (isNaN(val) || val < 35 || val > 200) {
+        showToast('Entre un poids valide');
+        return;
+      }
+      const key = formatDateKey(new Date());
+      const existing = state.weights.find(w => w.date === key);
+      if (existing) existing.value = val;
+      else state.weights.push({ date: key, value: val });
+      state.weights.sort((a, b) => a.date.localeCompare(b.date));
+      input.value = '';
+      persistState();
+      updateDashboard();
+      showToast(`Poids enregistré : ${val.toFixed(1)} kg`);
+    };
+
+    function renderWeightChart() {
+      const container = document.getElementById('weight-chart-container');
+      if (!container) return;
+      const pts = state.weights.slice(-12);
+      if (pts.length === 0) {
+        container.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-slate-400">Aucune pesée enregistrée</div>`;
+        return;
+      }
+      const target = state.settings.targetWeight || 65;
+      const vals = pts.map(p => p.value);
+      const minV = Math.min(...vals, target) - 0.5;
+      const maxV = Math.max(...vals) + 0.5;
+      const w = 600, h = 180, padX = 36, padY = 22;
+      const xOf = (i) => pts.length === 1 ? w / 2 : padX + (i / (pts.length - 1)) * (w - padX * 2);
+      const yOf = (v) => padY + ((maxV - v) / Math.max(0.5, maxV - minV)) * (h - padY * 2);
+
+      const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xOf(i)} ${yOf(p.value)}`).join(' ');
+      const targetY = yOf(target);
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible">
+          <line x1="${padX}" y1="${targetY}" x2="${w - padX}" y2="${targetY}" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7" />
+          <text x="${w - padX}" y="${targetY - 6}" text-anchor="end" fill="#10b981" font-size="11" font-weight="600">Cible ${target} kg</text>
+          <path d="${linePath}" fill="none" stroke="#6366f1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          ${pts.map((p, i) => `
+            <circle cx="${xOf(i)}" cy="${yOf(p.value)}" r="4.5" fill="#6366f1" stroke="#fff" stroke-width="2" />
+            <text x="${xOf(i)}" y="${yOf(p.value) - 10}" text-anchor="middle" fill="#64748b" font-size="10" font-weight="600">${p.value.toFixed(1)}</text>
+          `).join('')}
+        </svg>
+      `;
+    }
+
+    // ---------- CALENDAR ----------
+    window.changeCalendarMonth = function(delta) {
+      calendarDate.setMonth(calendarDate.getMonth() + delta);
+      renderCalendar();
+    };
+
+    window.selectCalendarDay = function(dateStr) {
+      selectedDateStr = dateStr;
+      renderCalendar();
+    };
+
+    window.toggleDayComplete = function(dateStr) {
+      state.completedDays[dateStr] = !state.completedDays[dateStr];
+      persistState();
+      renderCalendar();
+      updateDashboard();
+    };
+
+    function renderCalendar() {
+      const year = calendarDate.getFullYear();
+      const month = calendarDate.getMonth();
+      document.getElementById('calendar-month-label').textContent = calendarDate.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+
+      const firstDay = new Date(year, month, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayKey = formatDateKey(new Date());
+
+      let html = '';
+      for (let i = 0; i < startOffset; i++) html += `<div></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(year, month, d);
+        const key = formatDateKey(dt);
+        const plan = WEEKLY_PLAN[dt.getDay()];
+        const done = !!state.completedDays[key];
+        const isSelected = key === selectedDateStr;
+        const isToday = key === todayKey;
+
+        let badgeColor = 'bg-slate-400';
+        let shortLabel = 'Repos';
+        if (plan.type === 'muscu') {
+          if (plan.session === 'A') { badgeColor = 'bg-indigo-500'; shortLabel = 'Séance A'; }
+          else if (plan.session === 'B') { badgeColor = 'bg-amber-500'; shortLabel = 'Séance B'; }
+          else if (plan.session === 'C') { badgeColor = 'bg-fuchsia-500'; shortLabel = 'Séance C'; }
+        } else if (plan.type === 'run') {
+          badgeColor = 'bg-emerald-500';
+          shortLabel = '5 km';
+        }
+
+        html += `
+          <button onclick="selectCalendarDay('${key}')" class="min-h-[64px] sm:min-h-[72px] rounded-2xl p-1 flex flex-col items-center justify-center gap-0.5 border text-xs font-semibold transition-all
+            ${isSelected ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-200 ring-2 ring-indigo-500/30' : 'border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800/60'}
+            ${isToday ? 'font-extrabold' : ''}">
+            <span class="leading-none">${d}</span>
+            <div class="flex items-center gap-1 mt-0.5">
+              <span class="w-2 h-2 rounded-full ${badgeColor}"></span>
+              ${done ? '<span class="text-[10px] text-emerald-500 font-bold leading-none">✓</span>' : ''}
+            </div>
+            <span class="text-[9px] sm:text-[10px] font-medium text-slate-500 dark:text-slate-400 leading-tight truncate max-w-full">${shortLabel}</span>
+          </button>`;
+      }
+      document.getElementById('calendar-grid').innerHTML = html;
+
+      // Render Selected Day Detail
+      const selDt = new Date(selectedDateStr + 'T12:00:00');
+      const plan = WEEKLY_PLAN[selDt.getDay()];
+      const done = !!state.completedDays[selectedDateStr];
+      document.getElementById('calendar-day-detail').innerHTML = `
+        <div class="space-y-3">
+          <p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 capitalize">${selDt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+          <h3 class="text-xl font-extrabold">${plan.title}</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${plan.desc}</p>
+          <div class="inline-flex items-center gap-2 px-3 py-2 rounded-2xl bg-slate-900/5 dark:bg-white/10 border border-slate-900/10 dark:border-white/15 text-xs font-medium text-slate-700 dark:text-slate-200">
+            <span>⌚</span>
+            <span>Watch : <strong>${plan.watch}</strong></span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+          ${plan.type === 'muscu' ? `<button onclick="startGuidedWorkout('${plan.session}')" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold">Lancer la séance ${plan.session}</button>` : ''}
+          <button onclick="toggleDayComplete('${selectedDateStr}')" class="w-full py-2.5 rounded-xl border text-sm font-semibold transition-all ${done ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            ${done ? '✓ Journée validée' : 'Marquer comme fait'}
+          </button>
+        </div>
+      `;
+    }
+
+    // ---------- EXERCISES ----------
+    window.toggleEquipmentFilter = function() {
+      state.settings.hasEquipmentToday = !state.settings.hasEquipmentToday;
+      updateEquipmentUI();
+      renderExercises(currentExerciseFilter);
+      persistState();
+    };
+
+    function updateEquipmentUI() {
+      const hasEq = state.settings.hasEquipmentToday;
+      const btn = document.getElementById('equipment-filter-btn');
+      const dot = document.getElementById('equipment-filter-dot');
+      const lbl = document.getElementById('equipment-filter-label');
+      if (btn) {
+        btn.className = hasEq
+          ? 'px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5 transition-all'
+          : 'px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-amber-300 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 flex items-center gap-1.5 transition-all';
+        dot.className = `w-2 h-2 rounded-full ${hasEq ? 'bg-emerald-500' : 'bg-amber-500'}`;
+        lbl.textContent = hasEq ? 'Matériel : Avec (poids/élastiques)' : 'Matériel : Sans (poids du corps)';
+      }
+
+      const yesBtn = document.getElementById('equip-btn-yes');
+      const noBtn = document.getElementById('equip-btn-no');
+      if (yesBtn && noBtn) {
+        yesBtn.className = hasEq ? 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white transition-all' : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all';
+        noBtn.className = !hasEq ? 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500 text-white transition-all' : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all';
+      }
+    }
+
+    window.setWorkoutEquipment = function(hasEq) {
+      state.settings.hasEquipmentToday = hasEq;
+      updateEquipmentUI();
+      persistState();
+    };
+
+    window.filterExercises = function(filter, el) {
+      currentExerciseFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach(b => {
+        b.className = 'filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      });
+      if (el) el.className = 'filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white';
+      renderExercises(filter);
+    };
+
+    function renderExercises(filter) {
+      let items = filter === 'all' ? EXERCISES : EXERCISES.filter(e => e.session === filter);
+      if (!state.settings.hasEquipmentToday) {
+        items = items.filter(e => !e.needsEquipment);
+      }
+      document.getElementById('exercises-grid').innerHTML = items.map(ex => `
+        <article class="surface-card rounded-3xl p-4 sm:p-5 flex flex-col gap-3">
+          <div class="ex-stage w-full h-36 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-center p-2 overflow-hidden">
+            ${ex.svg}
+          </div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Séance ${ex.session} • ${ex.equipment}</span>
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${ex.reps}</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">${ex.name}</h3>
+            <p class="text-xs font-medium text-emerald-600 dark:text-emerald-400 mt-0.5">${ex.target}</p>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${ex.steps}</p>
+          <div class="mt-auto pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-amber-700 dark:text-amber-300">
+            <strong>Astuce :</strong> ${ex.tip}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ---------- WORKOUT LAUNCHER & PLAYER ----------
+    let pendingSessionToStart = null;
+
+    window.openEquipmentChoiceModal = function(session) {
+      pendingSessionToStart = session;
+      const badge = document.getElementById('eq-choice-badge');
+      const title = document.getElementById('eq-choice-title');
+      const watchTip = document.getElementById('eq-choice-watch');
+      if (badge) badge.textContent = session;
+      if (title) title.textContent = `Séance ${session} — Choisir le mode`;
+      if (watchTip) {
+        const wName = session === 'C' ? 'HIIT / Entraînement fonctionnel' : 'Renforcement musculaire';
+        watchTip.innerHTML = `Sur ta Watch : <strong>${wName}</strong>`;
+      }
+      const m = document.getElementById('equipment-choice-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    window.closeEquipmentChoiceModal = function() {
+      const m = document.getElementById('equipment-choice-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+
+    window.confirmEquipmentAndStart = function(hasEq) {
+      state.settings.hasEquipmentToday = hasEq;
+      updateEquipmentUI();
+      persistState();
+      closeEquipmentChoiceModal();
+      if (pendingSessionToStart) {
+        startGuidedWorkout(pendingSessionToStart);
+      }
+    };
+
+    window.launchTodayWorkout = function() {
+      const plan = WEEKLY_PLAN[new Date().getDay()];
+      if (plan.type === 'muscu' && plan.session) {
+        openEquipmentChoiceModal(plan.session);
+      } else {
+        openWorkoutLauncher();
+      }
+    };
+
+    window.openWorkoutLauncher = function() {
+      updateEquipmentUI();
+      const m = document.getElementById('launcher-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    };
+    window.closeWorkoutLauncher = function() {
+      const m = document.getElementById('launcher-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    };
+
+    window.startGuidedWorkout = function(session) {
+      closeWorkoutLauncher();
+      wpExercises = EXERCISES.filter(e => e.session === session && (state.settings.hasEquipmentToday || !e.needsEquipment));
+      if (wpExercises.length === 0) wpExercises = EXERCISES.filter(e => e.session === session);
+      wpWorkDur = state.settings.workDur || 40;
+      wpRestDur = state.settings.restDur || 20;
+      wpRounds = state.settings.rounds || 3;
+      wpCurrentRound = 1;
+      wpCurrentExIdx = 0;
+      wpIsPrep = true;
+      wpIsWork = false;
+      wpTimeLeft = 3;
+      wpPaused = false;
+      wpLastRenderedExId = null;
+      const modal = document.getElementById('workout-player-modal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      document.getElementById('wp-pause-btn').textContent = 'Pause';
+      updatePlayerUI();
+      beep(520, 0.1);
+      clearInterval(wpTimerId);
+      wpTimerId = setInterval(wpTick, 1000);
+    };
+
+    window.closeWorkoutPlayer = function() {
+      clearInterval(wpTimerId);
+      const modal = document.getElementById('workout-player-modal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    };
+
+    function wpTick() {
+      if (wpPaused) return;
+      wpTimeLeft--;
+      if (wpIsPrep) {
+        if (wpTimeLeft > 0) {
+          beep(520, 0.1);
+          updatePlayerUI();
+          return;
+        } else {
+          // 0 -> GO ! (4e bip plus aigu)
+          wpIsPrep = false;
+          wpIsWork = true;
+          wpTimeLeft = wpWorkDur;
+          beep(960, 0.22);
+          updatePlayerUI();
+          return;
+        }
+      }
+      if (wpTimeLeft <= 3 && wpTimeLeft > 0) beep(520, 0.08);
+      if (wpTimeLeft <= 0) {
+        wpNext();
+        return;
+      }
+      updatePlayerUI();
+    }
+
+    function updatePlayerUI() {
+      const ex = wpExercises[wpCurrentExIdx];
+      if (!ex) return;
+      document.getElementById('wp-round-badge').textContent = `Tour ${wpCurrentRound} / ${wpRounds}`;
+      const pBadge = document.getElementById('wp-phase-badge');
+      if (wpIsPrep) {
+        pBadge.textContent = 'PRÉPARATION';
+        pBadge.className = 'ml-2 text-xs font-semibold px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30';
+      } else {
+        pBadge.textContent = wpIsWork ? 'EFFORT' : 'REPOS';
+        pBadge.className = wpIsWork
+          ? 'ml-2 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+          : 'ml-2 text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30';
+      }
+      const currentVisualKey = (!wpIsPrep && !wpIsWork) ? '__rest__' : ex.id;
+      if (wpLastRenderedExId !== currentVisualKey) {
+        const svgToShow = (!wpIsPrep && !wpIsWork) ? REST_SVG : ex.svg;
+        document.getElementById('wp-svg-container').innerHTML = `
+          <div class="ex-stage w-full h-full rounded-2xl flex items-center justify-center p-2 overflow-hidden">
+            ${svgToShow}
+          </div>`;
+        wpLastRenderedExId = currentVisualKey;
+      }
+      document.getElementById('wp-ex-name').textContent = wpIsPrep ? `Prêt ? ${ex.name}` : (wpIsWork ? ex.name : 'Récupération');
+      document.getElementById('wp-ex-tip').textContent = wpIsPrep
+        ? `Mets-toi en place : ${ex.steps}`
+        : (wpIsWork ? ex.steps : `Respire calmement. Prochain : ${ex.name}`);
+      document.getElementById('wp-time-left').textContent = wpTimeLeft;
+
+      const total = wpIsPrep ? 3 : (wpIsWork ? wpWorkDur : wpRestDur);
+      const circ = 326.73;
+      const offset = circ * (1 - Math.max(0, wpTimeLeft) / Math.max(1, total));
+      const ring = document.getElementById('wp-progress-ring');
+      ring.style.strokeDashoffset = offset;
+      ring.style.stroke = wpIsPrep ? '#38bdf8' : (wpIsWork ? '#10b981' : '#f59e0b');
+
+      const nextIdx = (wpCurrentExIdx + 1) % wpExercises.length;
+      document.getElementById('wp-next-label').textContent = wpIsPrep
+        ? `Départ dans ${wpTimeLeft}s...`
+        : `Suivant : ${wpExercises[nextIdx]?.name || 'Fin'}`;
+    }
+
+    window.wpTogglePause = function() {
+      wpPaused = !wpPaused;
+      document.getElementById('wp-pause-btn').textContent = wpPaused ? 'Reprendre' : 'Pause';
+    };
+
+    window.wpNext = function() {
+      if (wpIsPrep) {
+        wpIsPrep = false;
+        wpIsWork = true;
+        wpTimeLeft = wpWorkDur;
+        beep(960, 0.22);
+      } else if (wpIsWork) {
+        wpIsWork = false;
+        wpTimeLeft = wpRestDur;
+        beep(440, 0.16);
+      } else {
+        wpCurrentExIdx++;
+        if (wpCurrentExIdx >= wpExercises.length) {
+          wpCurrentExIdx = 0;
+          wpCurrentRound++;
+          if (wpCurrentRound > wpRounds) {
+            closeWorkoutPlayer();
+            const key = formatDateKey(new Date());
+            state.completedDays[key] = true;
+            persistState();
+            updateDashboard();
+            beep(990, 0.25);
+            showToast('Bravo ! Séance terminée et validée !');
+            return;
+          }
+        }
+        wpIsPrep = true;
+        wpIsWork = false;
+        wpTimeLeft = 3;
+        beep(520, 0.1);
+      }
+      updatePlayerUI();
+    };
+
+    window.wpPrev = function() {
+      if (wpCurrentExIdx > 0) wpCurrentExIdx--;
+      wpIsPrep = true;
+      wpIsWork = false;
+      wpTimeLeft = 3;
+      beep(520, 0.1);
+      updatePlayerUI();
+    };
+
+    // ---------- SETTINGS MODAL ----------
+    window.openSettingsModal = function() {
+      document.getElementById('set-start-weight').value = state.settings.startWeight;
+      document.getElementById('set-target-weight').value = state.settings.targetWeight;
+      document.getElementById('set-calories').value = state.settings.caloriesLabel;
+      document.getElementById('set-proteins').value = state.settings.proteinsLabel;
+      document.getElementById('set-work-dur').value = state.settings.workDur;
+      document.getElementById('set-rest-dur').value = state.settings.restDur;
+      document.getElementById('set-rounds').value = state.settings.rounds;
+      document.getElementById('set-sound-enabled').checked = !!state.settings.soundEnabled;
+      const m = document.getElementById('settings-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    };
+    window.closeSettingsModal = function() {
+      const m = document.getElementById('settings-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    };
+    window.switchSettingsTab = function(tab) {
+      const gPanel = document.getElementById('settings-general-panel');
+      const fPanel = document.getElementById('settings-firebase-panel');
+      const gBtn = document.getElementById('stab-general');
+      const fBtn = document.getElementById('stab-firebase');
+      if (tab === 'general') {
+        gPanel.classList.remove('hidden'); fPanel.classList.add('hidden');
+        gBtn.className = 'flex-1 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-indigo-600 text-indigo-600 dark:text-white shadow-sm';
+        fBtn.className = 'flex-1 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400';
+      } else {
+        gPanel.classList.add('hidden'); fPanel.classList.remove('hidden');
+        fBtn.className = 'flex-1 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-indigo-600 text-indigo-600 dark:text-white shadow-sm';
+        gBtn.className = 'flex-1 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400';
+      }
+    };
+    window.saveGeneralSettings = function(e) {
+      e.preventDefault();
+      state.settings.startWeight = parseFloat(document.getElementById('set-start-weight').value) || 70;
+      state.settings.targetWeight = parseFloat(document.getElementById('set-target-weight').value) || 65;
+      state.settings.caloriesLabel = document.getElementById('set-calories').value.trim() || '1 850–1 950';
+      state.settings.proteinsLabel = document.getElementById('set-proteins').value.trim() || '115–135 g';
+      state.settings.workDur = parseInt(document.getElementById('set-work-dur').value, 10) || 40;
+      state.settings.restDur = parseInt(document.getElementById('set-rest-dur').value, 10) || 20;
+      state.settings.rounds = parseInt(document.getElementById('set-rounds').value, 10) || 3;
+      state.settings.soundEnabled = document.getElementById('set-sound-enabled').checked;
+      persistState();
+      refreshUI();
+      closeSettingsModal();
+      showToast('Paramètres enregistrés !');
+    };
+    window.saveCustomFirebaseConfig = async function(e) {
+      e.preventDefault();
+      const cfg = {
+        apiKey: document.getElementById('fb-apiKey').value.trim(),
+        authDomain: document.getElementById('fb-authDomain').value.trim(),
+        projectId: document.getElementById('fb-projectId').value.trim(),
+        storageBucket: document.getElementById('fb-storageBucket').value.trim(),
+        messagingSenderId: document.getElementById('fb-messagingSenderId').value.trim(),
+        appId: document.getElementById('fb-appId').value.trim()
+      };
+      if (!cfg.apiKey || !cfg.projectId || !cfg.appId) {
+        showToast('Merci de remplir apiKey, projectId et appId');
+        return;
+      }
+      await initFirebase(cfg);
+      showToast('Connexion Firebase tentée !');
+    };
+    window.copyFirestoreRules = function() {
+      const code = document.getElementById('firestore-rules-code')?.textContent || '';
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Règles Firestore copiées !');
+    };
+    window.resetProgressData = function() {
+      state.completedDays = {};
+      state.weights = [{ date: formatDateKey(new Date()), value: state.settings.startWeight }];
+      persistState();
+      refreshUI();
+      closeSettingsModal();
+      showToast('Suivi réinitialisé');
+    };
+
+    function refreshUI() {
+      updateEquipmentUI();
+      updateDashboard();
+      renderExercises(currentExerciseFilter);
+      if (!document.getElementById('tab-calendar').classList.contains('hidden')) {
+        renderCalendar();
+      }
+    }
+
+    // ---------- FIREBASE SYNC ----------
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAR21C9Ap6PRKAmph8ODIPL8McXpONjXcU",
+      authDomain: "remise-en-forme-95d67.firebaseapp.com",
+      projectId: "remise-en-forme-95d67",
+      storageBucket: "remise-en-forme-95d67.firebasestorage.app",
+      messagingSenderId: "577786588429",
+      appId: "1:577786588429:web:1fc5556a635d471f561444"
+    };
+
+    function prefillFirebaseInputs(cfg) {
+      if (!cfg) return;
+      const fields = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId'];
+      fields.forEach(k => {
+        const el = document.getElementById(`fb-${k}`);
+        if (el && cfg[k]) el.value = cfg[k];
+      });
+    }
+
+    async function initFirebase(customConfig = null) {
+      try {
+        const firebaseConfig = customConfig || DEFAULT_FIREBASE_CONFIG;
+        prefillFirebaseInputs(firebaseConfig);
+        setCloudStatus(false, 'Connexion Firebase...');
+
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        await signInAnonymously(auth);
+        if (!auth.currentUser) {
+          setCloudStatus(false, 'Échec auth anonyme');
+          return;
+        }
+
+        userId = auth.currentUser.uid;
+        document.getElementById('fb-user-id-display').textContent = `ID : ${userId}`;
+        userDocRef = doc(db, 'users', userId);
+
+        onSnapshot(userDocRef, (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            if (data.theme) state.theme = data.theme;
+            if (data.completedDays) state.completedDays = data.completedDays;
+            if (Array.isArray(data.weights) && data.weights.length > 0) state.weights = data.weights;
+            if (data.settings) state.settings = { ...state.settings, ...data.settings };
+            applyTheme(state.theme);
+            refreshUI();
+          } else {
+            persistState();
+          }
+          setCloudStatus(true, 'Synchronisé (Cloud)');
+        }, (err) => {
+          if (err && err.code === 'permission-denied') {
+            console.warn('Firestore en attente des règles de sécurité (mode local actif).');
+            setCloudStatus(false, 'Mode local (règles à publier)');
+            document.getElementById('fb-user-id-display').textContent = 'En attente des règles Firestore';
+          } else {
+            console.warn('Firestore indisponible:', err);
+            setCloudStatus(false, 'Mode local');
+            document.getElementById('fb-user-id-display').textContent = `Statut : ${err.code || err.message}`;
+          }
+        });
+      } catch (err) {
+        console.error('Erreur Firebase:', err);
+        setCloudStatus(false, 'Erreur connexion (Mode local)');
+        const el = document.getElementById('fb-user-id-display');
+        if (el) el.textContent = `Erreur : ${err.code || err.message}`;
+      }
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem('objectif_65kg_state', JSON.stringify(state));
+        localStorage.setItem('objectif_65kg_theme', state.theme);
+      } catch (e) {}
+    }
+
+    function loadLocalState() {
+      try {
+        const savedTheme = localStorage.getItem('objectif_65kg_theme');
+        if (savedTheme) state.theme = savedTheme;
+        const raw = localStorage.getItem('objectif_65kg_state');
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (!savedTheme && data.theme) state.theme = data.theme;
+        if (data.completedDays) state.completedDays = data.completedDays;
+        if (Array.isArray(data.weights) && data.weights.length > 0) state.weights = data.weights;
+        if (data.settings) state.settings = { ...state.settings, ...data.settings };
+      } catch (e) {}
+    }
+
+    async function persistState() {
+      saveLocalState();
+      if (!userDocRef || !auth?.currentUser) return;
+      try {
+        await setDoc(userDocRef, {
+          theme: state.theme,
+          completedDays: state.completedDays,
+          weights: state.weights,
+          settings: state.settings,
+          updatedAt: Date.now()
+        }, { merge: true });
+      } catch (e) {}
+    }
+
+    // ---------- INIT ----------
+    loadLocalState();
+    applyTheme(state.theme);
+    refreshUI();
+    initFirebase();
+  </script>
+</body>
+</html>
